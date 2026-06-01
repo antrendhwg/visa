@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>東南亞移民與教育比較表</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C; --gold-light: #E8C97A; --ink: #1A1208; --cream: #FAF6EE;
+    --parchment: #F0E8D6; --muted: #8A7A60; --my: #CC4125; --th: #1A6B3C;
+    --sg: #003087; --border: #D4C4A0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--cream); color: var(--ink); font-family: 'Noto Serif TC', serif;
+    min-height: 100vh; padding: 40px 20px;
+    background-image: radial-gradient(ellipse at 10% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 80%, rgba(201,168,76,0.06) 0%, transparent 50%);
+  }
+  header { text-align: center; margin-bottom: 48px; }
+  .header-line { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 12px; }
+  .ornament { height: 1px; flex: 1; max-width: 120px; background: linear-gradient(to right, transparent, var(--gold)); }
+  .ornament.right { background: linear-gradient(to left, transparent, var(--gold)); }
+  h1 { font-size: clamp(1.4rem, 4vw, 2.2rem); font-weight: 700; letter-spacing: 0.12em; color: var(--ink); }
+  .subtitle { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--muted); letter-spacing: 0.2em; text-transform: uppercase; margin-top: 8px; }
+  .fx-note { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--gold); background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); border-radius: 2px; display: inline-block; padding: 3px 10px; margin-top: 10px; letter-spacing: 0.06em; }
+  .country-flags { display: flex; justify-content: center; gap: 32px; margin-top: 20px; flex-wrap: wrap; }
+  .flag-tag { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 2px; border: 1px solid; }
+  .flag-tag.my { color: var(--my); border-color: var(--my); background: rgba(204,65,37,0.05); }
+  .flag-tag.th { color: var(--th); border-color: var(--th); background: rgba(26,107,60,0.05); }
+  .flag-tag.sg { color: var(--sg); border-color: var(--sg); background: rgba(0,48,135,0.05); }
+  .section { max-width: 1100px; margin: 0 auto 56px; }
+  .section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .section-title h2 { font-size: 1rem; font-weight: 700; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase; white-space: nowrap; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .table-wrap { overflow-x: auto; border-radius: 4px; box-shadow: 0 2px 24px rgba(26,18,8,0.08), 0 0 0 1px var(--border); background: #fff; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.875rem; min-width: 700px; }
+  thead tr { background: var(--ink); }
+  th { padding: 14px 18px; text-align: left; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); white-space: nowrap; }
+  th:first-child { color: #fff; }
+  .th-my { border-top: 3px solid var(--my); }
+  .th-th { border-top: 3px solid var(--th); }
+  .th-sg { border-top: 3px solid var(--sg); }
+  td { padding: 14px 18px; vertical-align: top; border-bottom: 1px solid var(--border); line-height: 1.65; color: #2C2010; }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; font-size: 0.82rem; letter-spacing: 0.06em; background: var(--parchment); border-right: 1px solid var(--border); }
+  tr:hover td { background: rgba(201,168,76,0.04); }
+  tr:hover td:first-child { background: #E8DFC8; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 2px; font-family: 'DM Mono', monospace; font-size: 0.72rem; font-weight: 500; margin: 2px 2px 2px 0; letter-spacing: 0.04em; }
+  .tag-green { background: #E6F4EC; color: #1A6B3C; border: 1px solid #A8D5B8; }
+  .tag-red { background: #FDECEA; color: #CC4125; border: 1px solid #F0B0A8; }
+  .tag-blue { background: #EAF0FB; color: #003087; border: 1px solid #A0B8E8; }
+  .tag-gold { background: #FDF5E0; color: #8A6500; border: 1px solid #D4C070; }
+  .tag-purple { background: #F3EEFB; color: #5B2D8E; border: 1px solid #C4A8E8; }
+  ul { padding-left: 16px; }
+  ul li { margin-bottom: 4px; }
+  .highlight-my { border-left: 3px solid var(--my); }
+  .highlight-th { border-left: 3px solid var(--th); }
+  .highlight-sg { border-left: 3px solid var(--sg); }
+  .tier-block { background: #FAFAFA; border: 1px solid var(--border); border-radius: 3px; padding: 10px 12px; margin-bottom: 8px; }
+  .tier-name { font-weight: 700; font-size: 0.82rem; margin-bottom: 3px; }
+  .tier-silver .tier-name { color: #607070; }
+  .tier-gold .tier-name { color: #9A7A00; }
+  .tier-platinum .tier-name { color: #4A4A6A; }
+  .tier-detail { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted); }
+  .corrected { background: rgba(201,168,76,0.08); border-left: 3px solid var(--gold) !important; }
+  .school-card { background: #FAFAFA; border: 1px solid var(--border); border-radius: 3px; padding: 10px 12px; margin-bottom: 8px; }
+  .school-name { font-weight: 700; color: var(--ink); font-size: 0.85rem; margin-bottom: 4px; }
+  .school-meta { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted); }
+  .school-fee { font-weight: 600; color: var(--gold); font-size: 0.82rem; margin-top: 4px; }
+  .note-box { max-width: 1100px; margin: 0 auto; background: var(--parchment); border: 1px solid var(--border); border-left: 4px solid var(--gold); padding: 20px 24px; font-size: 0.82rem; color: var(--muted); line-height: 1.8; border-radius: 2px; }
+  .note-box strong { color: var(--ink); }
+  .chapter-divider { max-width: 1100px; margin: 0 auto 48px; display: flex; align-items: center; gap: 16px; }
+  .chapter-divider span { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .chapter-divider::before, .chapter-divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, var(--border), transparent); }
+  .chapter-divider::after { background: linear-gradient(to left, var(--border), transparent); }
+  .verified-badge { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: #1A6B3C; background: #E6F4EC; border: 1px solid #A8D5B8; border-radius: 2px; padding: 1px 6px; margin-left: 6px; vertical-align: middle; }
+  @media (max-width: 600px) { body { padding: 24px 12px; } th, td { padding: 10px 12px; } h1 { font-size: 1.2rem; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-line">
+    <div class="ornament"></div>
+    <h1>東南亞移民簽證 × 國際學校比較</h1>
+    <div class="ornament right"></div>
+  </div>
+  <p class="subtitle">Malaysia · Thailand · Singapore ／ 資料核實版 2025–2026</p>
+  <div class="fx-note">匯率基準：USD 1 ≈ TWD 32｜RM 1 ≈ TWD 8｜THB 1 ≈ TWD 1｜SGD 1 ≈ TWD 24</div>
+  <div class="country-flags">
+    <span class="flag-tag my">🇲🇾 馬來西亞</span>
+    <span class="flag-tag th">🇹🇭 泰國</span>
+    <span class="flag-tag sg">🇸🇬 新加坡</span>
+  </div>
+</header>
+
+<div class="chapter-divider"><span>第一部分 ── 長期居留簽證</span></div>
+
+<!-- 主要簽證種類 -->
+<div class="section">
+  <div class="section-title"><h2>主要長期簽證種類</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>簽證名稱</th>
+          <th class="th-my">🇲🇾 馬來西亞</th>
+          <th class="th-th">🇹🇭 泰國</th>
+          <th class="th-sg">🇸🇬 新加坡</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>退休/長居簽證</td>
+          <td class="highlight-my corrected">
+            <strong>MM2H</strong>（馬來西亞第二家園）<br>
+            <span class="tag tag-gold">Silver：5年</span>
+            <span class="tag tag-blue">Gold：15年</span>
+            <span class="tag tag-purple">Platinum：20年</span>
+          </td>
+          <td class="highlight-th">
+            <strong>退休簽證</strong>（Non-Immigrant OA）<br>
+            <span class="tag tag-gold">每年更新</span><br>
+            <strong>OX 長期退休簽證</strong>（特定國籍）<br>
+            <span class="tag tag-blue">5年 + 可續5年</span>
+          </td>
+          <td class="highlight-sg">
+            <strong>長期訪客准證</strong>（LTVP）<br>
+            <span class="tag tag-red">需新加坡公民/PR擔保</span><br>
+            <span class="tag tag-red">不設獨立退休簽證</span>
+          </td>
+        </tr>
+        <tr>
+          <td>投資移民</td>
+          <td class="highlight-my">
+            <strong>MM2H Platinum</strong><br>
+            定存 USD 100萬 + 購產 RM 200萬
+          </td>
+          <td class="highlight-th">
+            <strong>LTR Visa</strong>（長期居民簽證）<br>
+            富裕外國人類別，10年
+          </td>
+          <td class="highlight-sg">
+            <strong>全球投資者計劃</strong>（GIP）<br>
+            永久居留路徑
+          </td>
+        </tr>
+        <tr>
+          <td>數位遊牧／工作</td>
+          <td class="highlight-my"><strong>DE Rantau</strong>（數位遊牧簽證）</td>
+          <td class="highlight-th"><strong>LTR Visa</strong>（遠距工作者類別）</td>
+          <td class="highlight-sg"><strong>EP / ONE Pass</strong>（高薪專才）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 申請資格（含MM2H三級） -->
+<div class="section">
+  <div class="section-title"><h2>退休／長居簽證申請資格</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>資格條件</th>
+          <th class="th-my">🇲🇾 MM2H（2024年新制）</th>
+          <th class="th-th">🇹🇭 退休簽證 OA</th>
+          <th class="th-sg">🇸🇬 LTVP</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>年齡要求</td>
+          <td class="highlight-my corrected">
+            <span class="tag tag-gold">Silver / Gold / Platinum：25歲以上</span><br>
+            <span class="tag tag-green">特別經濟區（SEZ）：21歲以上</span>
+          </td>
+          <td class="highlight-th"><span class="tag tag-gold">50歲以上</span>（無上限）</td>
+          <td class="highlight-sg">無固定年齡要求，但需擔保人</td>
+        </tr>
+        <tr>
+          <td>財務門檻<br>（定存）</td>
+          <td class="highlight-my corrected">
+            <div class="tier-block tier-silver">
+              <div class="tier-name">🥈 Silver — 5年簽證</div>
+              <div class="tier-detail">定存：USD 150,000（約 TWD 480萬）<br>購產：RM 600,000（約 TWD 432萬）</div>
+            </div>
+            <div class="tier-block tier-gold">
+              <div class="tier-name">🥇 Gold — 15年簽證</div>
+              <div class="tier-detail">定存：USD 500,000（約 TWD 1,600萬）<br>購產：RM 1,000,000（約 TWD 720萬）</div>
+            </div>
+            <div class="tier-block tier-platinum">
+              <div class="tier-name">💎 Platinum — 20年簽證</div>
+              <div class="tier-detail">定存：USD 1,000,000（約 TWD 3,200萬）<br>購產：RM 2,000,000（約 TWD 1,440萬）</div>
+            </div>
+          </td>
+          <td class="highlight-th">
+            <ul>
+              <li>泰銀存款：THB 800,000（約 TWD 72萬）</li>
+              <li>或每月匯入：THB 65,000（約 TWD 5.9萬）</li>
+              <li>或兩者組合達 THB 800,000</li>
+            </ul>
+            <br><small style="color:var(--muted)">OX 長期版：THB 3,000,000（約 TWD 270萬）</small>
+          </td>
+          <td class="highlight-sg">
+            <ul>
+              <li>無固定定存門檻</li>
+              <li>需擔保人（新加坡公民/PR）財力審查</li>
+              <li>GIP 投資移民：SGD 2,500,000（約 TWD 6,000萬）</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td>購買房產</td>
+          <td class="highlight-my corrected"><span class="tag tag-red">必須</span> 2024年新制起強制購產（各級門檻不同）</td>
+          <td class="highlight-th"><span class="tag tag-green">非必須</span> 可租屋</td>
+          <td class="highlight-sg"><span class="tag tag-green">非必須</span></td>
+        </tr>
+        <tr>
+          <td>健康保險</td>
+          <td class="highlight-my"><span class="tag tag-green">必須</span>（60歲以下申請人）</td>
+          <td class="highlight-th"><span class="tag tag-green">必須</span> 醫療：THB 40,000（約 TWD 4萬）；住院：THB 400,000（約 TWD 40萬）</td>
+          <td class="highlight-sg"><span class="tag tag-gold">視情況</span> 個案審核</td>
+        </tr>
+        <tr>
+          <td>最低逗留天數</td>
+          <td class="highlight-my">每年累計 <strong>90天</strong>（25–49歲）<br><small style="color:var(--muted)">50歲以上無最低逗留要求；可由申請人與家屬合計</small></td>
+          <td class="highlight-th">無強制最低要求</td>
+          <td class="highlight-sg">視准證類型而定</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 適用移民目的 -->
+<div class="section">
+  <div class="section-title"><h2>適用移民目的</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>用途</th>
+          <th class="th-my">🇲🇾 馬來西亞</th>
+          <th class="th-th">🇹🇭 泰國</th>
+          <th class="th-sg">🇸🇬 新加坡</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>退休養老</td>
+          <td><span class="tag tag-green">★★★ 極佳</span><br>醫療完善，華人社區龐大，生活費低</td>
+          <td><span class="tag tag-green">★★★ 極佳</span><br>門檻最低，生活費低廉，氣候溫暖</td>
+          <td><span class="tag tag-red">★ 有限</span><br>無獨立退休簽證，生活費極高</td>
+        </tr>
+        <tr>
+          <td>財富管理</td>
+          <td><span class="tag tag-gold">★★ 良好</span><br>無資本利得稅，個人所得稅低</td>
+          <td><span class="tag tag-gold">★★ 良好</span><br>低稅率，境外匯入需申報</td>
+          <td><span class="tag tag-green">★★★ 極佳</span><br>無資本利得稅，國際金融中心</td>
+        </tr>
+        <tr>
+          <td>子女教育</td>
+          <td><span class="tag tag-green">★★★ 極佳</span><br>英文教育普及，國際學校 CP 值最高</td>
+          <td><span class="tag tag-gold">★★ 良好</span><br>曼谷選擇豐富，頂尖校費用不低</td>
+          <td><span class="tag tag-green">★★★ 極佳</span><br>全球頂尖教育，但費用最高</td>
+        </tr>
+        <tr>
+          <td>數位遊牧</td>
+          <td><span class="tag tag-green">★★★ 極佳</span><br>DE Rantau 專項簽證，生活費低</td>
+          <td><span class="tag tag-green">★★★ 極佳</span><br>LTR 遠距工作類別</td>
+          <td><span class="tag tag-red">★ 有限</span><br>工作准證門檻高，費用高昂</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 費用 -->
+<div class="section">
+  <div class="section-title"><h2>申請費用（當地幣別為主，附換算台幣）</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>費用項目</th>
+          <th class="th-my">🇲🇾 MM2H Silver（最低級）</th>
+          <th class="th-th">🇹🇭 退休簽證 OA</th>
+          <th class="th-sg">🇸🇬 PR / LTVP</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>政府申請費</td>
+          <td class="highlight-my corrected">RM 1,000（約 TWD 8,000）<br><small style="color:var(--muted)">Silver 參與費；Platinum 另需 RM 200,000</small></td>
+          <td class="highlight-th">THB 2,000（約 TWD 2,000）</td>
+          <td class="highlight-sg">SGD 100（約 TWD 2,400）</td>
+        </tr>
+        <tr>
+          <td>代理服務費</td>
+          <td class="highlight-my">RM 6,000–16,000（約 TWD 4.8–12.8萬）</td>
+          <td class="highlight-th">THB 15,000–50,000（約 TWD 1.5–5萬）</td>
+          <td class="highlight-sg">SGD 1,000–3,500（約 TWD 2.4–8.4萬）</td>
+        </tr>
+        <tr>
+          <td>必須定存金額</td>
+          <td class="highlight-my corrected"><strong>USD 150,000（約 TWD 480萬）</strong><br><small style="color:var(--muted)">另須購產 RM 600,000（約 TWD 480萬）</small></td>
+          <td class="highlight-th"><strong>THB 800,000（約 TWD 80萬）</strong></td>
+          <td class="highlight-sg">不適用<br><small style="color:var(--muted)">GIP 則需 SGD 2,500,000（約 TWD 6,000萬）</small></td>
+        </tr>
+        <tr>
+          <td>每5年續簽費</td>
+          <td class="highlight-my">RM 1,500（約 TWD 12,000）<br><small style="color:var(--muted)">Silver 每5年一次</small></td>
+          <td class="highlight-th">THB 1,900（約 TWD 1,900）每年</td>
+          <td class="highlight-sg">免費（已批准後）</td>
+        </tr>
+        <tr>
+          <td>醫療保險年費</td>
+          <td class="highlight-my">RM 2,000–8,000（約 TWD 1.6–6.4萬）／年</td>
+          <td class="highlight-th">THB 6,500–25,000（約 TWD 6,500–2.5萬）／年</td>
+          <td class="highlight-sg">SGD 1,800–6,000（約 TWD 4.3–14.4萬）／年</td>
+        </tr>
+        <tr>
+          <td>總估算首年費用</td>
+          <td class="highlight-my corrected"><strong>約 TWD 1,000萬以上</strong><br><small style="color:var(--muted)">含定存 USD 150,000（TWD 480萬）+ 購產 RM 600,000（TWD 480萬）</small></td>
+          <td class="highlight-th"><strong>約 TWD 82–85萬</strong><br><small style="color:var(--muted)">含定存 THB 800,000（TWD 80萬）</small></td>
+          <td class="highlight-sg"><strong>TWD 3萬–6,000萬以上</strong><br><small style="color:var(--muted)">視 LTVP 或 GIP 路徑而定</small></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 辦理時間 -->
+<div class="section">
+  <div class="section-title"><h2>辦理時間</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>辦理階段</th>
+          <th class="th-my">🇲🇾 MM2H</th>
+          <th class="th-th">🇹🇭 退休簽證</th>
+          <th class="th-sg">🇸🇬 PR / LTVP</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>文件準備</td>
+          <td>4–8週</td>
+          <td>2–4週</td>
+          <td>4–12週</td>
+        </tr>
+        <tr>
+          <td>審批等待</td>
+          <td class="highlight-my"><span class="tag tag-red">3–6個月</span><br>移民局審批較嚴格</td>
+          <td class="highlight-th"><span class="tag tag-green">2–4週</span><br>移民局效率高</td>
+          <td class="highlight-sg"><span class="tag tag-red">6個月–2年</span><br>PR 申請競爭激烈；LTVP 約 6 週</td>
+        </tr>
+        <tr>
+          <td>整體完成時間</td>
+          <td class="highlight-my"><strong>6–12個月</strong></td>
+          <td class="highlight-th"><strong>1–3個月</strong></td>
+          <td class="highlight-sg"><strong>1–2年以上</strong>（PR）<br><strong>6–12週</strong>（LTVP，需擔保人）</td>
+        </tr>
+        <tr>
+          <td>簽證有效期<br>／續簽週期</td>
+          <td class="highlight-my corrected">
+            <span class="tag tag-green">Silver：核准5年，每5年續簽</span><br>
+            <span class="tag tag-blue">Gold：核准15年，每5年續簽</span><br>
+            <span class="tag tag-purple">Platinum：核准20年，每5年續簽</span>
+          </td>
+          <td class="highlight-th"><span class="tag tag-gold">OA：1年，每年更新</span><br><span class="tag tag-blue">OX：5年 + 可續5年</span></td>
+          <td class="highlight-sg"><span class="tag tag-blue">LTVP：1–2年</span>（可更新）<br><span class="tag tag-green">LTVP+：3–5年</span>（公民配偶專屬）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- PART 2 -->
+<div class="chapter-divider"><span>第二部分 ── 國際學校申請比較</span></div>
+
+<!-- 學校概覽 -->
+<div class="section">
+  <div class="section-title"><h2>國際學校體系概覽</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>比較項目</th>
+          <th class="th-my">🇲🇾 馬來西亞</th>
+          <th class="th-th">🇹🇭 泰國</th>
+          <th class="th-sg">🇸🇬 新加坡</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>主要課程體系</td>
+          <td class="highlight-my">
+            <span class="tag tag-blue">IB</span>
+            <span class="tag tag-green">Cambridge IGCSE</span>
+            <span class="tag tag-gold">A-Level</span>
+            <span class="tag tag-purple">美式 AP</span>
+          </td>
+          <td class="highlight-th">
+            <span class="tag tag-blue">IB（最多）</span>
+            <span class="tag tag-green">Cambridge</span>
+            <span class="tag tag-purple">美式課程</span>
+            <span class="tag tag-gold">英國國家課程</span>
+          </td>
+          <td class="highlight-sg">
+            <span class="tag tag-blue">IB（全球頂尖）</span>
+            <span class="tag tag-green">Cambridge</span>
+            <span class="tag tag-purple">美式課程</span>
+            <span class="tag tag-gold">IP 本地精英課程</span>
+          </td>
+        </tr>
+        <tr>
+          <td>適用年齡段</td>
+          <td class="highlight-my">
+            <ul>
+              <li>幼兒園：3–5歲</li>
+              <li>小學：6–11歲</li>
+              <li>中學：12–17歲</li>
+              <li>IB Diploma（DP）：16–18歲</li>
+            </ul>
+          </td>
+          <td class="highlight-th">
+            <ul>
+              <li>幼兒園：3–5歲</li>
+              <li>小學：6–11歲</li>
+              <li>中學：12–17歲</li>
+              <li>IB Diploma：16–18歲</li>
+            </ul>
+          </td>
+          <td class="highlight-sg">
+            <ul>
+              <li>幼兒園：3–6歲</li>
+              <li>小學：7–12歲</li>
+              <li>中學：13–16歲</li>
+              <li>Pre-U / JC：17–18歲</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td>外籍學生入學</td>
+          <td class="highlight-my"><span class="tag tag-green">完全開放</span><br>持有效簽證均可申請，名額充足</td>
+          <td class="highlight-th"><span class="tag tag-green">完全開放</span><br>持非移民簽證均可申請</td>
+          <td class="highlight-sg"><span class="tag tag-red">競爭激烈</span><br>外籍生需持 DP/EP/LTVP；政府校有本地生優先配額</td>
+        </tr>
+        <tr>
+          <td>國際學校數量</td>
+          <td class="highlight-my">全國 <strong>150+</strong> 所，吉隆坡集中</td>
+          <td class="highlight-th">全國 <strong>200+</strong> 所，曼谷集中</td>
+          <td class="highlight-sg">全島 <strong>80+</strong> 所，密度最高</td>
+        </tr>
+        <tr>
+          <td>教學語言</td>
+          <td class="highlight-my">英文為主；部分提供中文選修</td>
+          <td class="highlight-th">英文為主；部分提供中文雙語課程</td>
+          <td class="highlight-sg">英文為主；大多數提供中文第二語言</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 指標學校 -->
+<div class="section">
+  <div class="section-title"><h2>各地指標國際學校</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>類別</th>
+          <th class="th-my">🇲🇾 馬來西亞（吉隆坡）</th>
+          <th class="th-th">🇹🇭 泰國（曼谷）</th>
+          <th class="th-sg">🇸🇬 新加坡</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>頂尖 IB 學校</td>
+          <td class="highlight-my">
+            <div class="school-card">
+              <div class="school-name">Garden International School</div>
+              <div class="school-meta">幼稚園–中學｜英國課程 + IB DP</div>
+              <div class="school-fee">年費：TWD 43–65萬</div>
+            </div>
+            <div class="school-card">
+              <div class="school-name">Mont Kiara International School</div>
+              <div class="school-meta">3–18歲｜IB PYP / MYP / DP 全程</div>
+              <div class="school-fee">年費：TWD 38–58萬</div>
+            </div>
+          </td>
+          <td class="highlight-th">
+            <div class="school-card">
+              <div class="school-name">Bangkok Patana School</div>
+              <div class="school-meta">3–18歲｜英國課程 + IB DP</div>
+              <div class="school-fee">年費：TWD 50–80萬</div>
+            </div>
+            <div class="school-card">
+              <div class="school-name">NIST International School</div>
+              <div class="school-meta">3–18歲｜全 IB 課程體系</div>
+              <div class="school-fee">年費：TWD 55–85萬</div>
+            </div>
+          </td>
+          <td class="highlight-sg">
+            <div class="school-card">
+              <div class="school-name">United World College SEA (UWCSEA)</div>
+              <div class="school-meta">幼稚園–中學｜全 IB 課程</div>
+              <div class="school-fee">年費：TWD 85–130萬</div>
+            </div>
+            <div class="school-card">
+              <div class="school-name">Anglo-Chinese School (International)</div>
+              <div class="school-meta">中學–預科｜Cambridge + IB DP</div>
+              <div class="school-fee">年費：TWD 30–50萬（政府津貼）</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>美式課程學校</td>
+          <td class="highlight-my">
+            <div class="school-card">
+              <div class="school-name">Nexus International School</div>
+              <div class="school-meta">3–18歲｜英美混合課程 + AP</div>
+              <div class="school-fee">年費：TWD 36–54萬</div>
+            </div>
+          </td>
+          <td class="highlight-th">
+            <div class="school-card">
+              <div class="school-name">International School Bangkok (ISB)</div>
+              <div class="school-meta">幼稚園–12年級｜美式課程 + AP</div>
+              <div class="school-fee">年費：TWD 65–95萬</div>
+            </div>
+          </td>
+          <td class="highlight-sg">
+            <div class="school-card">
+              <div class="school-name">Singapore American School (SAS)</div>
+              <div class="school-meta">幼稚園–12年級｜美式課程 + AP</div>
+              <div class="school-fee">年費：TWD 90–130萬</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>英式寄宿學校</td>
+          <td class="highlight-my">
+            <div class="school-card">
+              <div class="school-name">Epsom College in Malaysia（ECiM）</div>
+              <div class="school-meta">3–18歲｜英國課程 + IGCSE + A-Level<br>日校 / 週宿 / 全宿｜Negeri Sembilan（距 KLIA 15分鐘）<br>英國 Epsom College 唯一海外姊妹校，2014年創校<br>COBIS 雙 Beacon 認證｜東南亞前十大國際學校</div>
+              <div class="school-fee">日校年費：TWD 36–78萬（RM 50,400–108,630）<br>全宿附加：約 TWD 43萬（RM 59,700）/年</div>
+            </div>
+          </td>
+          <td class="highlight-th">—</td>
+          <td class="highlight-sg">—</td>
+        </tr>
+        <tr>
+          <td>中文雙語學校</td>
+          <td class="highlight-my">
+            <div class="school-card">
+              <div class="school-name">Tenby International School</div>
+              <div class="school-meta">Cambridge + 中文加強課程</div>
+              <div class="school-fee">年費：TWD 22–38萬</div>
+            </div>
+          </td>
+          <td class="highlight-th">
+            <div class="school-card">
+              <div class="school-name">Shrewsbury International School</div>
+              <div class="school-meta">英式課程 + 中文選修</div>
+              <div class="school-fee">年費：TWD 58–80萬</div>
+            </div>
+          </td>
+          <td class="highlight-sg">
+            <div class="school-card">
+              <div class="school-name">Hwa Chong International School</div>
+              <div class="school-meta">中學–預科｜雙語 IB / IP</div>
+              <div class="school-fee">年費：TWD 43–65萬</div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 學費比較 -->
+<div class="section">
+  <div class="section-title"><h2>國際學校費用比較（新台幣／學年）</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>學齡段</th>
+          <th class="th-my">🇲🇾 馬來西亞</th>
+          <th class="th-th">🇹🇭 泰國</th>
+          <th class="th-sg">🇸🇬 新加坡</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>幼兒園（3–5歲）</td>
+          <td class="highlight-my">TWD <strong>7–20萬</strong></td>
+          <td class="highlight-th">TWD <strong>14–36萬</strong></td>
+          <td class="highlight-sg">TWD <strong>24–60萬</strong></td>
+        </tr>
+        <tr>
+          <td>小學（6–11歲）</td>
+          <td class="highlight-my">TWD <strong>22–50萬</strong></td>
+          <td class="highlight-th">TWD <strong>36–72萬</strong></td>
+          <td class="highlight-sg">TWD <strong>50–110萬</strong></td>
+        </tr>
+        <tr>
+          <td>中學（12–17歲）</td>
+          <td class="highlight-my">TWD <strong>36–65萬</strong></td>
+          <td class="highlight-th">TWD <strong>50–90萬</strong></td>
+          <td class="highlight-sg">TWD <strong>72–130萬</strong></td>
+        </tr>
+        <tr>
+          <td>IB Diploma（16–18歲）</td>
+          <td class="highlight-my">TWD <strong>50–72萬</strong></td>
+          <td class="highlight-th">TWD <strong>72–100萬</strong></td>
+          <td class="highlight-sg">TWD <strong>86–145萬</strong></td>
+        </tr>
+        <tr>
+          <td>入學報名費（一次性）</td>
+          <td class="highlight-my">TWD 7,000–29,000</td>
+          <td class="highlight-th">TWD 14,000–72,000</td>
+          <td class="highlight-sg">TWD 24,000–144,000</td>
+        </tr>
+        <tr>
+          <td>整體費用評估</td>
+          <td class="highlight-my"><span class="tag tag-green">💰 最實惠</span><br>三地中 CP 值最高</td>
+          <td class="highlight-th"><span class="tag tag-gold">💰💰 中等</span><br>頂尖名校費用接近新加坡</td>
+          <td class="highlight-sg"><span class="tag tag-red">💰💰💰 最昂貴</span><br>全球頂尖，費用最高</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 申請流程 -->
+<div class="section">
+  <div class="section-title"><h2>申請流程與難度</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>申請項目</th>
+          <th class="th-my">🇲🇾 馬來西亞</th>
+          <th class="th-th">🇹🇭 泰國</th>
+          <th class="th-sg">🇸🇬 新加坡</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>申請難度</td>
+          <td class="highlight-my"><span class="tag tag-green">低–中</span> 名額充足，審核寬鬆</td>
+          <td class="highlight-th"><span class="tag tag-green">低–中</span> 頂尖學校有等候名單</td>
+          <td class="highlight-sg"><span class="tag tag-red">高</span> 名額有限，競爭激烈</td>
+        </tr>
+        <tr>
+          <td>入學測試</td>
+          <td class="highlight-my">英文能力測試 + 面試（部分學校）</td>
+          <td class="highlight-th">英文能力測試 + 面試</td>
+          <td class="highlight-sg">嚴格入學考試 + 面試 + 推薦信</td>
+        </tr>
+        <tr>
+          <td>等候時間</td>
+          <td class="highlight-my"><span class="tag tag-green">即時–3個月</span></td>
+          <td class="highlight-th"><span class="tag tag-gold">1–6個月</span></td>
+          <td class="highlight-sg"><span class="tag tag-red">6個月–2年</span>（熱門學校）</td>
+        </tr>
+        <tr>
+          <td>建議申請時機</td>
+          <td class="highlight-my">入學前 3–6 個月提交申請</td>
+          <td class="highlight-th">入學前 6–12 個月提交申請</td>
+          <td class="highlight-sg">入學前 12–24 個月提交申請</td>
+        </tr>
+        <tr>
+          <td>學生簽證</td>
+          <td class="highlight-my">學生准證（Student Pass）隨入學核發</td>
+          <td class="highlight-th">Non-Immigrant ED 簽證，學校協助辦理</td>
+          <td class="highlight-sg">Student's Pass，透過 SOLAR 系統申請</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="note-box">
+  <strong>✓ 核實說明（2025年6月更新）：</strong><br>
+  <strong>馬來西亞 MM2H 最低居留天數</strong>：2024年新制確認為每年累計 <strong>90天</strong>（25–49歲主申請人）。先前曾公告擬降至60天，但最終確認維持90天不變。50歲以上主申請人則無最低逗留要求。<br><br>
+  <strong>MM2H 續簽方式</strong>：各級簽證均以 <strong>每5年為一個護照印章週期</strong>（每5年至移民局蓋章一次），Silver 總核准期5年（到期後繼續每5年續簽）；Gold 核准15年；Platinum 核准20年，期滿後均可繼續每5年更新一次。<br><br>
+  <strong>泰國 OA 退休簽證</strong>：資料正確，年齡 50歲以上，定存 THB 800,000（約 TWD 72萬）不變，OX 長期版需 THB 3,000,000，且僅開放14個指定國籍（包含日本、美國、英國、德國等，台灣護照持有人請洽泰國移民局確認最新資格）。<br><br>
+  <strong>新加坡</strong>：確認無獨立退休長期簽證。LTVP 需由新加坡公民或 PR 擔保，外籍人士無法自行申請；GIP 投資移民 PR 路徑需 SGD 2,500,000。<br><br>
+  匯率及學費為估算值，以 2025–2026 年參考匯率換算，申請前請向各相關機構取得最新資料。
+</div>
+
+</body>
+</html>
